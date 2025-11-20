@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <!-- heading  -->
+    <div class="flex justify-center mt-20 mx-auto">
+      <h1 class="text-3xl font-bold">
+        <span class="text-4xl text-orange-500">C</span>al<span
+          class="text-4xl text-orange-500"
+          >C</span
+        >ulator
+      </h1>
+    </div>
+    <!-- output screen  -->
+
+    <div
+      id="output-screen"
+      class="bg-zinc-200 text-white text-right p-4 rounded-xl text-3xl font-mono shadow-inner min-h-[70px] w-96 flex items-center justify-end mx-auto mt-20"
+    ></div>
+
+    <!-- row1 -->
+    <div class="flex justify-center mt-10 gap-8">
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value = "7">7</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="8">8</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="9">9</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" >%</button>
+    </div>
+
+    <!-- row2  -->
+    <div class="flex justify-center mt-10 gap-8">
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="4">4</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="5">5</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="6">6</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" >*</button>
+    </div>
+
+    <!-- row3 -->
+    <div class="flex justify-center mt-10 gap-8">
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="1">1</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="2">2</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="3">3</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" >-</button>
+    </div>
+    <!-- row4 -->
+    <div class="flex justify-center mt-10 gap-8">
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16" value="0">0</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16">.</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16">=</button>
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-16">+</button>
+    </div>
+
+    <!-- row5 -->
+    <div class="flex justify-center mt-10">
+      <button class="square-2xl text-2xl bg-zinc-200 h-40px w-96" id = "Clear">Clear</button>
+    </div>
+
+<script>
+
+
+  buttons.forEach((button) =>{
+    button("click") (()=>{
+      expression = output.textContent;
+    }) 
+  } 
+
+  )
+
+  if(value === "="){
+    try{
+      
+    }
+    catch{
+
+    }
+  }
+</script>
+  </body>
+</html>
+
+    <script>
+      const output = document.getElementById("output-screen");
+      const buttons = document.querySelectorAll("button");
+      let expression = "";
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.textContent;
+
+          if (value === "=") {
+            try {
+              expression = eval(expression);
+              output.textContent = expression;
+            } catch {
+              output.textContent = "Error";
+              expression = "";
+            }
+            
+          }
+          else if (value === "Clear"){
+            expression ="";
+            output.textContent="";
+          }
+          else {
+            expression += value;
+            output.textContent = expression;
+          }
+        });
+      });
+    </script>
